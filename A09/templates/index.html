@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChEMBL 3D Compound Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <p class="eyebrow">Chemical information lookup</p>
+        <h1>ChEMBL 3D Compound Search</h1>
+        <p>Search ChEMBL by canonical SMILES and render the first matching molecule in 3D.</p>
+      </header>
+
+      <form id="search-form">
+        <label for="smiles">SMILES structure</label>
+        <div class="search-row">
+          <input
+            id="smiles"
+            name="smiles"
+            type="text"
+            placeholder="For example: CC(=O)O"
+            maxlength="500"
+            required
+            autocomplete="off"
+          >
+          <button id="submit-button" type="submit">Search</button>
+        </div>
+      </form>
+
+      <p id="status" role="status" aria-live="polite">
+        Enter a canonical SMILES structure to begin.
+      </p>
+      <section id="result" aria-live="polite" hidden></section>
+
+      <footer>
+        Compound data provided by
+        <a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a>.
+        Searches use exact canonical-SMILES matching.
+      </footer>
+    </main>
+  </body>
+</html>
